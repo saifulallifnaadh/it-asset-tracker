@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function member() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function staff() {
+      return request.auth != null && member().active == true &&
+        member().role in ['Admin', 'IT_Staff'];
+    }
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    function validExpiry(a) {
+      let expiry = timestamp.date(int(a.expiry_date[0:4]),int(a.expiry_date[5:7]),int(a.expiry_date[8:10]));
+      // Midnight after the expiry date in Malaysia (UTC+8) is 16:00 UTC on that date.
+      return expiry is timestamp && (a.status != 'Active' || request.time < expiry + duration.value(16, 'h'));
+    }
+    function valid(a) {
+      return a.keys().hasOnly(['asset_number','category','user_owned','expiry_date','status','created_at','archived_at'])
+        && a.asset_number is string && a.asset_number.size() <= 100
+        && a.asset_number.matches('[A-Za-z0-9][A-Za-z0-9_. -]*')
+        && a.asset_number == a.asset_number.trim()
+        && a.user_owned is string && a.user_owned.trim().size() > 0 && a.user_owned.size() <= 255
+        && a.category in ['Laptop','Desktop','Printer','Network Device']
+        && a.status in ['Active','Maintenance','Expired']
+        && a.expiry_date is string && a.expiry_date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && validExpiry(a);
+    }
+    function ownsTag(a,id) {
+      let tag = a.asset_number.lower();
+      return getAfter(/databases/$(database)/documents/tags/$(tag)).data.asset == id;
+    }
+    match /assets/{id} {
+      allow read: if staff() && resource.data.archived_at == null;
+      allow create: if staff() && valid(request.resource.data)
+        && request.resource.data.created_at == request.time
+        && request.resource.data.archived_at == null && ownsTag(request.resource.data,id);
+      allow update: if staff() && resource.data.archived_at == null && (
+        (member().role == 'Admin' && request.resource.data.archived_at == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['archived_at']))
+        || (valid(request.resource.data) && request.resource.data.archived_at == null
+          && request.resource.data.created_at == resource.data.created_at
+          && ownsTag(request.resource.data,id)
+          && (resource.data.asset_number.lower() == request.resource.data.asset_number.lower()
+            || !existsAfter(/databases/$(database)/documents/tags/$(resource.data.asset_number.lower()))))
+      );
+    }
+    match /tags/{tag} {
+      allow get: if staff();
+      allow create: if staff() && request.resource.data.keys().hasOnly(['asset'])
+        && request.resource.data.asset.matches('[a-zA-Z0-9]{20}')
+        && getAfter(/databases/$(database)/documents/assets/$(request.resource.data.asset)).data.asset_number.lower() == tag;
+      allow delete: if staff()
+        && getAfter(/databases/$(database)/documents/assets/$(resource.data.asset)).data.asset_number.lower() != tag;
+    }
+  }
+}

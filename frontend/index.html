@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IT Asset Tracker</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script defer src="/js/dashboard.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" width="0" height="0">
+      <defs>
+        <symbol id="box" viewBox="0 0 24 24">
+          <path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="alert" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v6m0 3v.2" />
+        </symbol>
+        <symbol id="shield" viewBox="0 0 24 24">
+          <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM9 12l2 2 4-4" />
+        </symbol>
+        <symbol id="pencil" viewBox="0 0 24 24">
+          <path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M4 12h16m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="exit" viewBox="0 0 24 24">
+          <path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5" />
+        </symbol>
+      </defs>
+    </svg>
+    <template id="brand"><div class="brand">IT Asset Tracker</div></template>
+    <section id="signin" hidden>
+      <div class="intro">
+        <div class="identity">
+          <svg
+            class="blueprint"
+            viewBox="0 0 600 252"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="plate" x2=".7" y2="1">
+                <stop stop-color="var(--line)" />
+                <stop offset="1" stop-color="var(--surface)" />
+              </linearGradient>
+              <g id="tray" stroke-linejoin="round">
+                <path
+                  d="M172 85v9q0 5 8 9l108 56q12 6 24 0l108-56q8-4 8-9v-9"
+                  fill="var(--base)"
+                />
+                <path
+                  d="M180 78 288 22q12-6 24 0l108 56q16 8 0 16l-108 56q-12 6-24 0L180 94q-16-8 0-16Z"
+                  fill="url(#plate)"
+                />
+                <path
+                  d="m195 106 10 5m5 3 4 2"
+                  stroke="var(--ink)"
+                  stroke-linecap="round"
+                  stroke-width="2"
+                />
+              </g>
+            </defs>
+            <g stroke="var(--edge)" stroke-width="1.2">
+              <path
+                d="m58 80 67 35h70m210 0h70l67-35M88 200l86-45h252l86 45M122 46l94 49m262-49-94 49M167 226l72-37h122l72 37"
+                stroke-dasharray="3 5"
+              />
+              <g fill="var(--surface)">
+                <circle cx="58" cy="80" r="4" />
+                <circle cx="542" cy="80" r="4" />
+                <circle cx="88" cy="200" r="4" />
+                <circle cx="512" cy="200" r="4" />
+                <circle cx="122" cy="46" r="4" />
+                <circle cx="478" cy="46" r="4" />
+                <circle cx="167" cy="226" r="4" />
+                <circle cx="433" cy="226" r="4" />
+              </g>
+              <use href="#tray" y="74" />
+              <use href="#tray" y="37" stroke="var(--muted)" />
+              <use href="#tray" stroke="var(--ink)" />
+            </g>
+            <g transform="matrix(1 .52 -1 .52 285 33)">
+              <rect width="116" height="86" rx="8" fill="var(--ink)" />
+              <path
+                fill="var(--base)"
+                d="M14 15h4v45h-4zm8 0h2v45h-2zm5 0h8v45h-8zm12 0h3v45h-3zm7 0h1v45h-1zm5 0h6v45h-6zm10 0h2v45h-2zm6 0h5v45h-5zm8 0h2v45h-2zm6 0h8v45h-8zm12 0h3v45h-3zm7 0h2v45h-2z"
+              />
+              <path
+                stroke="var(--base)"
+                stroke-width="3"
+                d="M14 70h54m14 0h20"
+              />
+            </g>
+          </svg>
+          <h1>IT Asset Tracker</h1>
+          <p>Track, manage, and stay ahead of asset expiries.</p>
+          <ul class="features">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#box" /></svg
+              >Inventory overview
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#clock" /></svg
+              >Expiry alerts
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#shield" /></svg
+              >Role-based access
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="access">
+        <form id="login">
+          <h2>Sign in</h2>
+          <p class="hint">Use your work email to access your inventory.</p>
+          <label for="email">Email</label>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              placeholder="you@domain.com"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <label for="password">Password</label>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="3" />
+              <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2" />
+            </svg>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              id="reveal"
+              aria-label="Show password"
+              aria-controls="password"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12Q12-3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                <path class="slash" d="m3 3 18 18" />
+              </svg>
+            </button>
+          </div>
+          <button type="submit" class="primary">
+            <span>Sign in</span
+            ><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+          <p role="alert"></p>
+        </form>
+      </div>
+    </section>
+    <div id="shell" hidden>
+      <aside>
+        <div class="topbar">
+          <div class="logo"></div>
+
+          <nav aria-label="Inventory">
+            <a href="#dashboard">Overview</a><a href="#assets">All assets</a
+            ><a href="#expiring">Expiring soon</a><a href="#expired">Expired</a>
+            <span id="indicator" aria-hidden="true"></span>
+          </nav>
+          <footer>
+            <div class="account">
+              <strong id="profile"></strong><span id="role"></span>
+            </div>
+            <button id="logout">
+              <svg class="icon" aria-hidden="true"><use href="#exit" /></svg
+              >Sign out
+            </button>
+          </footer>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <div class="empty-icon">
+              <svg class="icon" aria-hidden="true"><use href="#box" /></svg>
+            </div>
+            <h1 id="heading"></h1>
+            <p class="first-step">
+              Add your first asset to start tracking assignments and expiry
+              dates.
+            </p>
+          </div>
+          <button class="primary" id="add">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="M8 2v12M2 8h12" /></svg
+            >Add asset
+          </button>
+        </header>
+        <p id="notice" role="status"></p>
+        <section id="overview">
+          <div id="metrics"></div>
+        </section>
+        <article class="register">
+          <h2>
+            <span id="listTitle"></span><a id="more" href="#assets">View all</a>
+          </h2>
+          <div id="filters">
+            <input
+              id="search"
+              type="search"
+              aria-label="Search inventory"
+              placeholder="Search number, category or owner"
+            /><select aria-label="Status" id="filter">
+              <option value="">All statuses</option></select
+            ><button id="pdf">Print / PDF</button
+            ><button id="doc">Export Word</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset number</th>
+                  <th>Category</th>
+                  <th>Assigned to</th>
+                  <th>Expiry date</th>
+                  <th>Status</th>
+                  <th aria-label="Actions"></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="empty"></div>
+        </article>
+        <div class="charts">
+          <article>
+            <h2>Asset categories</h2>
+            <div id="legend"></div>
+          </article>
+          <article>
+            <h2>Upcoming expiries <a href="#expiring">View all</a></h2>
+            <div id="queue"></div>
+          </article>
+        </div>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-atomic="true"></div>
+    <dialog aria-labelledby="formTitle">
+      <form id="editor">
+        <h2 id="formTitle"></h2>
+        <label
+          >Asset number<input
+            name="asset_number"
+            maxlength="100"
+            required
+            title="Start with a letter or number. Use letters, numbers, dots, spaces, underscores or hyphens."
+        /></label>
+        <label>Category<select name="category"></select></label>
+        <label
+          >Assigned to<input name="user_owned" maxlength="255" required
+        /></label>
+        <label
+          >Expiry date<input type="date" name="expiry_date" required
+        /></label>
+        <label
+          >Status<select
+            name="status"
+            aria-describedby="expiry-hint"
+            required
+          ></select
+        ></label>
+        <div id="expiry-hint" class="hint" role="status" hidden>
+          This date has passed. Set the expiry date to today or later to enable
+          Active.
+        </div>
+        <p role="alert"></p>
+        <div class="actions">
+          <button id="archive" type="button">Archive</button
+          ><button type="button" id="cancel">Cancel</button
+          ><button class="primary">Save asset</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
